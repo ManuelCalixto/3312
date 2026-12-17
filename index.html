@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#100824" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23130b2c'/%3E%3Cpath d='M32 50 C32 50 12 36 12 23 C12 16 17.5 11 24 11 C28 11 30.8 13.2 32 16.5 C33.2 13.2 36 11 40 11 C46.5 11 52 16 52 23 C52 36 32 50 32 50 Z' fill='%23c77dff'/%3E%3C/svg%3E"
+  />
+  <title>Feliz 23° Cumpleaños Sarabi (33 12) 💜 | Edición Jin &amp; BTS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fondo cósmico animado -->
+  <canvas id="cosmos-canvas" aria-hidden="true"></canvas>
+  <div class="nebula-glow nebula-top" aria-hidden="true"></div>
+  <div class="nebula-glow nebula-bottom" aria-hidden="true"></div>
+
+  <!-- Barra de progreso superior del scroll -->
+  <div class="scroll-orbit-bar" aria-hidden="true">
+    <div class="scroll-orbit-fill" id="scroll-progress-fill"></div>
+  </div>
+
+  <!-- Pantalla de bienvenida / regalo -->
+  <div class="gift-gate" id="gift-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="gift-gate-card">
+      <div class="gate-badge">✨ 17 de Diciembre · Edición BTS &amp; Jin 💜</div>
+
+      <!-- Medallón de Jin + Luna cósmica -->
+      <div class="gate-visual-wrap">
+        <div class="gate-jin-avatar">
+          <img src="assets/bts/jin-corazon.jpg" alt="Jin de BTS haciendo un corazón" />
+          <span class="avatar-ring" aria-hidden="true"></span>
+        </div>
+
+        <div class="gate-illustration" aria-hidden="true">
+          <svg viewBox="0 0 180 150" class="jin-moon-svg">
+            <defs>
+              <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#f3d9ff" />
+                <stop offset="65%" stop-color="#c77dff" />
+                <stop offset="100%" stop-color="#7b2cbf" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="crescentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fff4d6" />
+                <stop offset="55%" stop-color="#e0aaff" />
+                <stop offset="100%" stop-color="#9d4edd" />
+              </linearGradient>
+            </defs>
+            <circle cx="90" cy="75" r="58" fill="url(#moonGlow)" opacity="0.4" />
+            <ellipse cx="90" cy="78" rx="72" ry="22" fill="none" stroke="rgba(224,170,255,0.45)" stroke-width="1.5" stroke-dasharray="4 6" transform="rotate(-14 90 78)" />
+            <path d="M102 32 A40 40 0 1 0 128 98 A31 31 0 1 1 102 32 Z" fill="url(#crescentGrad)" />
+            <g transform="translate(108, 52)">
+              <g class="astronaut-bob">
+                <rect x="6" y="20" width="22" height="24" rx="10" fill="#f8edeb" stroke="#c77dff" stroke-width="2" />
+                <circle cx="17" cy="14" r="13" fill="#ffffff" stroke="#c77dff" stroke-width="2" />
+                <ellipse cx="17" cy="14" rx="9" ry="7" fill="#1e113a" />
+                <circle cx="14" cy="12" r="2" fill="#ffd166" />
+                <circle cx="21" cy="12" r="1.3" fill="#e0aaff" />
+                <path d="M17 34 C17 34 11.5 30 11.5 26.5 C11.5 24.8 12.9 23.5 14.5 23.5 C15.6 23.5 16.5 24.1 17 25 C17.5 24.1 18.4 23.5 19.5 23.5 C21.1 23.5 22.5 24.8 22.5 26.5 C22.5 30 17 34 17 34 Z" fill="#9d4edd" />
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <h1 id="gate-title" class="gate-title">
+        Feliz 23° Cumpleaños,<br />
+        <span>Sarabi Elizabeth</span>
+      </h1>
+      <p class="gate-subtitle">
+        Para mi <strong>33 12</strong> favorita en todo el universo 💜<br />
+        Jin y BTS también celebran hoy contigo: desliza y canta con nuestro karaoke.
+      </p>
+
+      <div class="gate-actions">
+        <button type="button" class="btn-primary btn-glow" id="btn-enter-music">
+          <span>💜 Abrir mi regalo y sonar música</span>
+        </button>
+        <button type="button" class="btn-ghost" id="btn-enter-silent">
+          Entrar primero sin sonido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navegación superior compacta -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a href="#inicio" class="brand-pill">
+        <span class="brand-heart">💜</span>
+        <span>33 12 · 23 Años</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Secciones del regalo">
+        <a href="#jin-bts">Jin &amp; BTS</a>
+        <a href="#escenario">Escenario</a>
+        <a href="#galeria">Tus Fotos</a>
+        <a href="#carta">Carta</a>
+        <a href="#deseos">23 Deseos</a>
+      </nav>
+
+      <button type="button" class="btn-sparkle" id="btn-borahae-burst" title="Lanzar lluvia Borahae">
+        ✨ Borahae
+      </button>
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="page-shell">
+    <!-- HERO -->
+    <section id="inicio" class="hero-section reveal-on-scroll">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="cosmic-tags">
+            <span class="tag-pill">🎂 23 Primaveras</span>
+            <span class="tag-pill tag-jin">🌙 Jin × ARMY Mood</span>
+            <span class="tag-pill tag-nick">💫 Mi 33 12</span>
+          </div>
+
+          <h1 class="hero-title">
+            ¡Feliz Cumpleaños #23,<br />
+            <span class="text-gradient">Sarabi Elizabeth Vázquez Alquisiras!</span>
+          </h1>
+
+          <p class="hero-lead">
+            Hoy el universo entero celebra que llegaste hace <strong>23 años</strong> para hacerlo más bonito.
+            Así como <strong>Jin</strong> canta en <em>Moon</em> y <em>The Astronaut</em>, tú eres esa luz que transforma cualquier noche gris en calma, risas y magia.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn-primary" id="btn-hero-celebrate">
+              🎉 Celebrar a mi 33 12
+            </button>
+            <a href="#escenario" class="btn-secondary">
+              💜 Ver a Jin &amp; BTS
+            </a>
+          </div>
+
+          <p class="scroll-hint">
+            <span class="hint-dot"></span>
+            Desliza hacia abajo: mientras bajas, el <strong>karaoke</strong> canta contigo ✨
+          </p>
+        </div>
+
+        <!-- Tarjeta dinámica: Pastel 23 + Órbita animada de Jin -->
+        <div class="hero-stage">
+          <div class="moon-stage-card">
+            <div class="stage-bg-photo" aria-hidden="true"></div>
+            <div class="stage-ribbon">BORAHAE · 17 DIC · 23 AÑOS</div>
+
+            <!-- Fotos flotantes de Jin orbitando la celebración -->
+            <div class="hero-jin-orbit">
+              <div class="orbit-mini-card orbit-left">
+                <img src="assets/bts/jin-mejilla.jpg" alt="Jin haciendo corazón en la mejilla" />
+              </div>
+              <div class="orbit-mini-card orbit-right">
+                <img src="assets/bts/jin-gala.jpg" alt="Jin en traje elegante" />
+              </div>
+            </div>
+
+            <!-- Pastel SVG con velita interactiva -->
+            <div class="cake-widget" id="cake-widget">
+              <svg viewBox="0 0 240 205" class="cake-svg" aria-label="Pastel de cumpleaños número 23">
+                <defs>
+                  <linearGradient id="frostingGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#f3d9ff" />
+                    <stop offset="100%" stop-color="#c77dff" />
+                  </linearGradient>
+                  <linearGradient id="cakeBodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#4a1c7a" />
+                    <stop offset="50%" stop-color="#6b28ad" />
+                    <stop offset="100%" stop-color="#3a1361" />
+                  </linearGradient>
+                  <radialGradient id="flameGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fff9c4" />
+                    <stop offset="50%" stop-color="#ffd166" />
+                    <stop offset="100%" stop-color="#ff6b6b" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+
+                <ellipse cx="120" cy="176" rx="88" ry="14" fill="rgba(224,170,255,0.22)" stroke="rgba(255,209,102,0.5)" stroke-width="1.5" />
+                <rect x="50" y="118" width="140" height="54" rx="14" fill="url(#cakeBodyGrad)" stroke="#d7a7ff" stroke-width="1.5" />
+                <path d="M50 130 Q67 144 85 130 T120 130 T155 130 T190 130 L190 118 Q190 110 180 110 L60 110 Q50 110 50 118 Z" fill="url(#frostingGrad)" />
+
+                <rect x="74" y="76" width="92" height="40" rx="12" fill="#5a189a" stroke="#e0aaff" stroke-width="1.5" />
+                <path d="M74 86 Q88 98 102 86 T130 86 T166 86 L166 76 Q166 68 156 68 L84 68 Q74 68 74 76 Z" fill="#ffafcc" />
+
+                <text x="120" y="158" text-anchor="middle" fill="#ffd166" font-family="Cormorant Garamond, serif" font-weight="700" font-size="25" letter-spacing="2">23</text>
+
+                <rect x="115" y="40" width="10" height="30" rx="4" fill="#fff4d6" stroke="#ffd166" stroke-width="1.2" />
+                <path d="M115 48 L125 44 M115 56 L125 52 M115 64 L125 60" stroke="#c77dff" stroke-width="2" />
+
+                <g class="candle-flame-group" id="candle-flame">
+                  <circle cx="120" cy="25" r="22" fill="url(#flameGlow)" opacity="0.7" />
+                  <path class="flame-tongue" d="M120 8 C128 19 128 31 120 36 C112 31 112 19 120 8 Z" fill="#ffd166" />
+                  <path d="M120 16 C124 22 124 29 120 33 C116 29 116 22 120 16 Z" fill="#fffbe6" />
+                </g>
+
+                <g class="candle-smoke" id="candle-smoke" opacity="0">
+                  <path d="M120 34 Q112 24 122 14 T118 0" fill="none" stroke="rgba(224,170,255,0.7)" stroke-width="2.2" stroke-linecap="round" />
+                </g>
+              </svg>
+
+              <button type="button" class="btn-candle" id="btn-blow-candle">
+                🕯️ Toca para pedir un deseo y soplar la vela
+              </button>
+              <p class="wish-result" id="wish-result" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cinta dinámica continua de BTS & Jin -->
+      <div class="jin-marquee-wrap" aria-label="Galería en movimiento de Jin y BTS">
+        <div class="jin-marquee-track">
+          <div class="marquee-chip">
+            <img src="assets/bts/jin-corazon.jpg" alt="Jin corazón" />
+            <span>💜 Jin × Sarabi · 23 Años</span>
+          </div>
+          <div class="marquee-chip">
+            <img src="assets/bts/bts-purple-ocean.jpg" alt="ARMY Purple Ocean" />
+            <span>🌙 Océano Borahae</span>
+          </div>
+          <div class="marquee-chip">
+            <img src="assets/bts/jin-mejilla.jpg" alt="Jin mejilla" />
+            <span>✨ Mi 33 12 Favorita</span>
+          </div>
+          <div class="marquee-chip">
+            <img src="assets/bts/bts-butter.jpg" alt="BTS Butter" />
+            <span>🎶 BTS Vibes · 17 Dic</span>
+          </div>
+          <div class="marquee-chip">
+            <img src="assets/bts/jin-gala.jpg" alt="Jin gala" />
+            <span>👑 Worldwide Feliz Cumple</span>
+          </div>
+          <div class="marquee-chip">
+            <img src="assets/bts/jin-concierto.jpg" alt="Jin concierto" />
+            <span>🎤 The Astronaut &amp; Moon</span>
+          </div>
+          <!-- Duplicado para bucle infinito fluido -->
+          <div class="marquee-chip" aria-hidden="true">
+            <img src="assets/bts/jin-corazon.jpg" alt="" />
+            <span>💜 Jin × Sarabi · 23 Años</span>
+          </div>
+          <div class="marquee-chip" aria-hidden="true">
+            <img src="assets/bts/bts-purple-ocean.jpg" alt="" />
+            <span>🌙 Océano Borahae</span>
+          </div>
+          <div class="marquee-chip" aria-hidden="true">
+            <img src="assets/bts/jin-mejilla.jpg" alt="" />
+            <span>✨ Mi 33 12 Favorita</span>
+          </div>
+          <div class="marquee-chip" aria-hidden="true">
+            <img src="assets/bts/bts-butter.jpg" alt="" />
+            <span>🎶 BTS Vibes · 17 Dic</span>
+          </div>
+          <div class="marquee-chip" aria-hidden="true">
+            <img src="assets/bts/jin-gala.jpg" alt="" />
+            <span>👑 Worldwide Feliz Cumple</span>
+          </div>
+          <div class="marquee-chip" aria-hidden="true">
+            <img src="assets/bts/jin-concierto.jpg" alt="" />
+            <span>🎤 The Astronaut &amp; Moon</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN JIN / BTS PHOTOCARDS CON FOTOS REALES -->
+    <section id="jin-bts" class="section-block reveal-on-scroll">
+      <div class="section-header">
+        <span class="section-eyebrow">KIM SEOKJIN · BTS PHOTOCARDS</span>
+        <h2>El Universo de Jin para mi 33 12 🌙</h2>
+        <p>Mueve el dedo o el cursor sobre las fotos y tócalas para girar cada <strong>Photocard</strong> especial.</p>
+      </div>
+
+      <div class="photocard-grid">
+        <article class="photocard" tabindex="0" role="button" aria-pressed="false">
+          <div class="photocard-inner">
+            <div class="photocard-face photocard-front photocard-photo-front">
+              <img src="assets/bts/jin-corazon.jpg" alt="Jin haciendo corazón con las manos" class="pc-bg-img" style="object-position: 50% 18%;" />
+              <div class="pc-scrim" aria-hidden="true"></div>
+              <div class="pc-chip">TRACK 01 · MOON</div>
+              <div class="pc-front-bottom">
+                <h3>“Tú eres mi Tierra”</h3>
+                <span class="pc-tap">Toca para voltear ↻</span>
+              </div>
+            </div>
+            <div class="photocard-face photocard-back">
+              <span class="pc-back-badge">🌙 Moon — Jin</span>
+              <p>
+                Así como Jin escribió <em>Moon</em> pensando en quienes iluminan su cielo, tú iluminas cada uno de mis días, <strong>Sarabi</strong>. Feliz vuelta al sol #23, mi <strong>33 12</strong>.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="photocard" tabindex="0" role="button" aria-pressed="false">
+          <div class="photocard-inner">
+            <div class="photocard-face photocard-front photocard-photo-front">
+              <img src="assets/bts/jin-gala.jpg" alt="Jin en traje elegante" class="pc-bg-img" style="object-position: 50% 16%;" />
+              <div class="pc-scrim" aria-hidden="true"></div>
+              <div class="pc-chip">TRACK 02 · THE ASTRONAUT</div>
+              <div class="pc-front-bottom">
+                <h3>“Cuando estás conmigo”</h3>
+                <span class="pc-tap">Toca para voltear ↻</span>
+              </div>
+            </div>
+            <div class="photocard-face photocard-back">
+              <span class="pc-back-badge">👩‍🚀 The Astronaut — Jin</span>
+              <p>
+                <em>“When I’m with you, there is no one else.”</em> Estar contigo hace que el mundo entero se detenga bonito. Hoy quiero congelar este momento contigo.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="photocard" tabindex="0" role="button" aria-pressed="false">
+          <div class="photocard-inner">
+            <div class="photocard-face photocard-front photocard-photo-front">
+              <img src="assets/bts/jin-mejilla.jpg" alt="Jin haciendo corazón en la mejilla" class="pc-bg-img" style="object-position: 50% 18%;" />
+              <div class="pc-scrim" aria-hidden="true"></div>
+              <div class="pc-chip">TRACK 03 · EPIPHANY</div>
+              <div class="pc-front-bottom">
+                <h3>“Eres la persona que amas”</h3>
+                <span class="pc-tap">Toca para voltear ↻</span>
+              </div>
+            </div>
+            <div class="photocard-face photocard-back">
+              <span class="pc-back-badge">💎 Epiphany — Jin</span>
+              <p>
+                En tus <strong>23 años</strong>, recuerda siempre lo valiosa, capaz y preciosa que eres. Nunca apagues esa risa ni ese brillo tan tuyo, Sarabi.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="photocard" tabindex="0" role="button" aria-pressed="false">
+          <div class="photocard-inner">
+            <div class="photocard-face photocard-front photocard-photo-front">
+              <img src="assets/bts/bts-butter.jpg" alt="BTS en escenario dorado" class="pc-bg-img" style="object-position: 42% 22%;" />
+              <div class="pc-scrim" aria-hidden="true"></div>
+              <div class="pc-chip">BONUS · BORAHAE 33 12</div>
+              <div class="pc-front-bottom">
+                <h3>“Worldwide Especial”</h3>
+                <span class="pc-tap">Toca para voltear ↻</span>
+              </div>
+            </div>
+            <div class="photocard-face photocard-back">
+              <span class="pc-back-badge">💜 I Purple You — 33 12</span>
+              <p>
+                Con todo permiso para <em>Worldwide Handsome</em>, hoy la estrella más hermosa de todo este planeta eres tú, <strong>Sarabi</strong>. ¡Te quiero muchísimo!
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- NUEVO ESCENARIO DINÁMICO BTS & JIN -->
+    <section id="escenario" class="section-block reveal-on-scroll">
+      <div class="section-header">
+        <span class="section-eyebrow">SHOWCASE EN VIVO · BORAHAE STAGE</span>
+        <h2>Escenario Especial de Jin &amp; BTS Para Ti 🎤💜</h2>
+        <p>Las imágenes cambian solas con movimiento suave, o puedes deslizarlas con el dedo.</p>
+      </div>
+
+      <div class="bts-stage-shell" id="bts-stage-shell">
+        <div class="bts-stage-viewport" id="bts-stage-viewport">
+          <img
+            id="bts-stage-img"
+            src="assets/bts/bts-purple-ocean.jpg"
+            alt="Escenario de BTS iluminado de morado"
+            class="bts-stage-img"
+          />
+          <div class="bts-stage-overlay"></div>
+
+          <div class="bts-stage-caption">
+            <span class="stage-live-pill" id="bts-stage-tag">💜 ARMY PURPLE OCEAN</span>
+            <h3 id="bts-stage-title">Todo un universo morado iluminado por tus 23 años</h3>
+            <p id="bts-stage-desc">
+              Cada lucecita en este estadio representa un deseo bonito para ti hoy, Sarabi.
+            </p>
+          </div>
+
+          <button type="button" class="stage-arrow stage-prev" id="btn-stage-prev" aria-label="Foto BTS anterior">‹</button>
+          <button type="button" class="stage-arrow stage-next" id="btn-stage-next" aria-label="Siguiente foto BTS">›</button>
+        </div>
+
+        <div class="bts-stage-thumbs" id="bts-stage-thumbs" aria-label="Miniaturas BTS y Jin"></div>
+      </div>
+    </section>
+
+    <!-- GALERÍA DE FOTOS DE SARABI -->
+    <section id="galeria" class="section-block reveal-on-scroll">
+      <div class="section-header">
+        <span class="section-eyebrow">GALERÍA DE MI 33 12</span>
+        <h2>6 Momentos que Adoro de Ti 📸💜</h2>
+        <p>Toca cualquier foto para verla en grande y deslizar entre tus recuerdos.</p>
+      </div>
+
+      <div class="polaroid-grid">
+        <figure class="polaroid-card" data-index="0" tabindex="0">
+          <div class="polaroid-frame frame-zoom-soft">
+            <img
+              src="assets/fotos/FB_IMG_1792395934544.jpg"
+              alt="Sarabi sonriendo con suavidad"
+              loading="lazy"
+              style="object-position: 48% 24%;"
+            />
+          </div>
+          <figcaption>
+            <span class="polaroid-num">#01 · 33 12</span>
+            Esa sonrisa tuya que alegra cualquier día 💫
+          </figcaption>
+        </figure>
+
+        <figure class="polaroid-card" data-index="1" tabindex="0">
+          <div class="polaroid-frame frame-zoom-bw">
+            <img
+              src="assets/fotos/FB_IMG_1792396023201.jpg"
+              alt="Retrato de Sarabi en blanco y negro"
+              loading="lazy"
+              style="object-position: 45% 28%;"
+            />
+          </div>
+          <figcaption>
+            <span class="polaroid-num">#02 · ETERNA</span>
+            Hasta en blanco y negro brillas como estrella 🌙
+          </figcaption>
+        </figure>
+
+        <figure class="polaroid-card" data-index="2" tabindex="0">
+          <div class="polaroid-frame frame-zoom-violet">
+            <img
+              src="assets/fotos/FB_IMG_1792396066035.jpg"
+              alt="Sarabi con lentes bajo luz lila"
+              loading="lazy"
+              style="object-position: 49% 32%;"
+            />
+          </div>
+          <figcaption>
+            <span class="polaroid-num">#03 · BORAHAE</span>
+            En modo lila BTS, imposible verte más linda 💜
+          </figcaption>
+        </figure>
+
+        <figure class="polaroid-card" data-index="3" tabindex="0">
+          <div class="polaroid-frame">
+            <img
+              src="assets/fotos/FB_IMG_1792396124251.jpg"
+              alt="Sarabi con sudadera azul y morada"
+              loading="lazy"
+              style="object-position: 50% 22%;"
+            />
+          </div>
+          <figcaption>
+            <span class="polaroid-num">#04 · 23 AÑOS</span>
+            Tu carita tierna y esos ojitos que enamoran ✨
+          </figcaption>
+        </figure>
+
+        <figure class="polaroid-card" data-index="4" tabindex="0">
+          <div class="polaroid-frame">
+            <img
+              src="assets/fotos/FB_IMG_1792396162906.jpg"
+              alt="Sarabi posando con lentes"
+              loading="lazy"
+              style="object-position: 50% 20%;"
+            />
+          </div>
+          <figcaption>
+            <span class="polaroid-num">#05 · ASTRO</span>
+            Mirando al cielo como en The Astronaut 👩‍🚀
+          </figcaption>
+        </figure>
+
+        <figure class="polaroid-card" data-index="5" tabindex="0">
+          <div class="polaroid-frame">
+            <img
+              src="assets/fotos/IMG-20261127-WA0000.jpg"
+              alt="Foto divertida juntos jugando con el cabello"
+              loading="lazy"
+              style="object-position: 50% 22%;"
+            />
+          </div>
+          <figcaption>
+            <span class="polaroid-num">#06 · TÚ &amp; YO</span>
+            Contigo hasta las tonterías son recuerdos favoritos ❤️‍🩹
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- CARTA DE CUMPLEAÑOS -->
+    <section id="carta" class="section-block reveal-on-scroll">
+      <div class="section-header">
+        <span class="section-eyebrow">DEDICATORIA DE CUMPLEAÑOS</span>
+        <h2>Una Carta Para Ti, Sarabi 💌</h2>
+        <p>Toca el sello morado <strong>33 12</strong> para abrir tu carta.</p>
+      </div>
+
+      <div class="envelope-wrapper">
+        <div class="envelope-card" id="envelope-card">
+          <button
+            type="button"
+            class="envelope-cover"
+            id="btn-open-letter"
+            aria-expanded="false"
+            aria-controls="letter-paper"
+          >
+            <div class="envelope-flap"></div>
+            <div class="wax-seal">
+              <span>33 12</span>
+            </div>
+            <span class="envelope-label">Toca para abrir tu carta de 23 años 💜</span>
+          </button>
+
+          <article class="letter-paper" id="letter-paper" hidden>
+            <div class="letter-top">
+              <span>17 de Diciembre · Feliz #23</span>
+              <span>Para: Sarabi Elizabeth Vázquez Alquisiras</span>
+            </div>
+            <h3>Mi querida 33 12:</h3>
+            <p>
+              Hoy cumples <strong>23 años</strong> y quería regalarte un rinconcito en el universo hecho solo para ti, con el estilo de BTS y de Jin que tanto te gusta, y con esta canción sonando mientras recorres tus recuerdos.
+            </p>
+            <p>
+              Gracias por cada sonrisa, por cada momento divertido juntos, por tu forma tan única de ser y por iluminar mis días incluso cuando todo parece complicado. Como dice la canción: contigo me olvido de los problemas y solo quiero congelar nuestro momento.
+            </p>
+            <p>
+              Deseo que estos 23 años te traigan muchísima salud, sueños cumplidos, música bonita, paz en el corazón y mil razones para sonreír todos los días. Nunca dudes de lo especial e irremplazable que eres para mí.
+            </p>
+            <p class="letter-sign">
+              ¡Muy feliz cumpleaños #23, Sarabi! Te quiero hoy y siempre, mi <strong>33 12</strong>. 💜🌙
+            </p>
+            <div class="letter-footer-actions">
+              <button type="button" class="btn-secondary" id="btn-letter-hearts">
+                💜 Enviar abrazo Borahae
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 23 DESEOS (SIN VALES) -->
+    <section id="deseos" class="section-block reveal-on-scroll">
+      <div class="section-header">
+        <span class="section-eyebrow">23 AÑOS · 23 DESEOS</span>
+        <h2>Tu Constelación de 23 Deseos ✨</h2>
+        <p>Toca una estrella o navega para descubrir los 23 deseos dedicados a ti hoy.</p>
+      </div>
+
+      <div class="wish-oracle-card wish-oracle-solo">
+        <div class="oracle-head">
+          <div class="oracle-jin-mini">
+            <img src="assets/bts/jin-saludo.jpg" alt="Jin saludando" />
+            <span class="oracle-counter" id="oracle-counter">Deseo 1 de 23</span>
+          </div>
+          <span class="oracle-tag">✨ Para Sarabi (33 12)</span>
+        </div>
+
+        <blockquote class="oracle-text" id="oracle-text">
+          Que a tus 23 años nunca te falte esa risa contagiosa que ilumina todo a tu alrededor.
+        </blockquote>
+
+        <div class="oracle-stars" id="oracle-stars" aria-label="Selector rápido de los 23 deseos"></div>
+
+        <div class="oracle-controls">
+          <button type="button" class="btn-secondary" id="btn-prev-wish">← Anterior</button>
+          <button type="button" class="btn-secondary" id="btn-random-wish">🎲 Sorpresa</button>
+          <button type="button" class="btn-primary" id="btn-next-wish">Siguiente deseo ✨ →</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <p>Hecho con mucho cariño para <strong>Sarabi Elizabeth Vázquez Alquisiras (33 12)</strong> · Feliz Cumple #23 💜🌙</p>
+    </footer>
+  </main>
+
+  <!-- KARAOKE FLOTANTE -->
+  <aside
+    class="karaoke-dock"
+    id="karaoke-dock"
+    aria-label="Reproductor Karaoke de Chica Paranormal"
+  >
+    <div class="karaoke-header">
+      <div class="karaoke-meta">
+        <div class="vinyl-moon" id="vinyl-disc" aria-hidden="true">🌙</div>
+        <div class="karaoke-titles">
+          <span class="karaoke-song">Chica Paranormal</span>
+          <span class="karaoke-artist">Paulo Londra · 33 12 💜</span>
+        </div>
+      </div>
+
+      <div class="karaoke-header-actions">
+        <button
+          type="button"
+          class="karaoke-pill-btn"
+          id="btn-sync-mode"
+          title="Cambiar entre sincronía con música o con tu scroll"
+        >
+          🎵 Audio
+        </button>
+        <button
+          type="button"
+          class="karaoke-icon-btn"
+          id="btn-expand-karaoke"
+          aria-expanded="false"
+          title="Ver más letra"
+        >
+          ▲
+        </button>
+      </div>
+    </div>
+
+    <div class="karaoke-stage" id="karaoke-stage">
+      <div class="eq-bars" id="eq-bars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="lyric-lines">
+        <p class="lyric-line lyric-prev" id="lyric-prev">♪ ...</p>
+        <p class="lyric-line lyric-active" id="lyric-active">
+          Toca ▶ para cantar mientras deslizas 💜
+        </p>
+        <p class="lyric-line lyric-next" id="lyric-next">Dedicatoria para Sarabi · 23 años ✨</p>
+      </div>
+    </div>
+
+    <div class="lyric-sweep-track" aria-hidden="true">
+      <div class="lyric-sweep-fill" id="lyric-sweep-fill"></div>
+    </div>
+
+    <div class="karaoke-drawer" id="karaoke-drawer" hidden>
+      <ul class="karaoke-full-list" id="karaoke-full-list"></ul>
+    </div>
+
+    <div class="karaoke-controls">
+      <button type="button" class="karaoke-play-btn" id="btn-play-pause" aria-label="Reproducir o pausar canción">
+        ▶
+      </button>
+      <span class="time-label" id="time-current">0:00</span>
+      <input
+        type="range"
+        class="audio-seek"
+        id="audio-seek"
+        min="0"
+        max="100"
+        value="0"
+        step="0.1"
+        aria-label="Progreso de la canción"
+      />
+      <span class="time-label" id="time-duration">4:11</span>
+    </div>
+  </aside>
+
+  <!-- Visor Lightbox de fotos -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Visor de foto">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Cerrar visor">✕</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Foto anterior">‹</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Foto siguiente">›</button>
+  </div>
+
+  <audio id="bg-audio" preload="auto" src="assets/audio/chica-paranormal.mp3"></audio>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
